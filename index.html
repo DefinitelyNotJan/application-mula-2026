@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jan Lönnqvist / Design & Production Manager / mula.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal: #00514D;
+            --teal-light: #068781;
+            --teal-soft: rgba(0, 81, 77, 0.06);
+            --pink: #C94162;
+            --pink-light: #e0657f;
+            --pink-soft: rgba(201, 65, 98, 0.08);
+            --gold: #EEAE63;
+            --gold-soft: rgba(238, 174, 99, 0.1);
+            --bg: #F4F5FA;
+            --white: #ffffff;
+            --charcoal: #383838;
+            --text-60: rgba(56, 56, 56, 0.6);
+            --text-30: rgba(56, 56, 56, 0.25);
+            --text-10: rgba(56, 56, 56, 0.08);
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--charcoal);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            perspective: 1px;
+        }
+
+        /* ====== 3D FLOATING WORLD ====== */
+        .float-world {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            perspective: 800px;
+            transform-style: preserve-3d;
+        }
+
+        .float-obj {
+            position: absolute;
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+
+        .float-obj.circle {
+            border-radius: 50%;
+        }
+
+        .float-obj.diamond {
+            transform: rotate(45deg);
+            border-radius: 6px;
+        }
+
+        .float-obj.ring {
+            border-radius: 50%;
+            background: transparent !important;
+            border: 3px solid;
+        }
+
+        .float-obj.pill {
+            border-radius: 100px;
+        }
+
+        .float-obj.cross {
+            background: transparent !important;
+        }
+
+        .float-obj.cross::before,
+        .float-obj.cross::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 4px;
+        }
+
+        .float-obj.cross::before {
+            width: 100%; height: 30%;
+            top: 35%; left: 0;
+        }
+
+        .float-obj.cross::after {
+            width: 30%; height: 100%;
+            top: 0; left: 35%;
+        }
+
+        /* Object definitions */
+        .fo1 { width: 80px; height: 80px; background: var(--pink); opacity: 0.12; top: 8%; left: 5%; }
+        .fo2 { width: 140px; height: 140px; background: var(--gold); opacity: 0.08; top: 15%; right: 8%; }
+        .fo3 { width: 50px; height: 50px; border-color: var(--teal-light); opacity: 0.15; top: 25%; left: 45%; }
+        .fo4 { width: 200px; height: 60px; background: var(--teal); opacity: 0.05; top: 35%; right: 3%; }
+        .fo5 { width: 100px; height: 100px; background: var(--pink); opacity: 0.06; top: 45%; left: -2%; }
+        .fo6 { width: 35px; height: 35px; background: var(--gold); opacity: 0.2; top: 55%; left: 30%; }
+        .fo7 { width: 70px; height: 70px; border-color: var(--pink); opacity: 0.1; top: 60%; right: 15%; }
+        .fo8 { width: 160px; height: 160px; background: var(--teal-light); opacity: 0.04; top: 70%; left: 10%; }
+        .fo9 { width: 45px; height: 45px; background: var(--gold); opacity: 0.15; top: 78%; right: 25%; }
+        .fo10 { width: 90px; height: 90px; background: var(--pink); opacity: 0.07; top: 88%; left: 50%; }
+        .fo11 { width: 60px; height: 60px; background: var(--teal); opacity: 0.1; top: 5%; left: 70%; }
+        .fo12 { width: 120px; height: 40px; background: var(--pink); opacity: 0.06; top: 42%; left: 60%; }
+        .fo13 { width: 55px; height: 55px; border-color: var(--gold); opacity: 0.12; top: 92%; right: 5%; }
+        .fo14 { width: 40px; height: 40px; background: var(--teal-light); opacity: 0.18; top: 18%; left: 25%; }
+
+        /* ====== NAV ====== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 48px;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--text-10);
+        }
+
+        nav .logo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--teal);
+        }
+
+        nav .logo span { color: var(--pink); }
+
+        nav .nav-links a {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-60);
+            text-decoration: none;
+            margin-left: 24px;
+            transition: color 0.3s;
+        }
+
+        nav .nav-links a:hover { color: var(--teal); }
+
+        /* ====== HERO ====== */
+        .hero {
+            min-height: 100vh;
+            background: var(--teal);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 120px 48px 80px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            perspective: 600px;
+            transform-style: preserve-3d;
+        }
+
+        .hero-float {
+            position: absolute;
+            border-radius: 50%;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .hf1 {
+            width: 500px; height: 500px;
+            background: var(--pink);
+            opacity: 0.1;
+            top: -20%; right: -15%;
+            animation: heroFloat1 14s infinite;
+        }
+
+        .hf2 {
+            width: 300px; height: 300px;
+            background: var(--gold);
+            opacity: 0.08;
+            bottom: -15%; left: -8%;
+            animation: heroFloat2 18s infinite;
+        }
+
+        .hf3 {
+            width: 200px; height: 200px;
+            background: rgba(255,255,255,0.06);
+            top: 50%; left: 35%;
+            animation: heroFloat3 11s infinite;
+        }
+
+        .hf4 {
+            width: 80px; height: 80px;
+            background: var(--gold);
+            opacity: 0.15;
+            top: 20%; right: 30%;
+            border-radius: 6px;
+            transform: rotate(45deg);
+            animation: heroFloat4 9s infinite;
+        }
+
+        .hf5 {
+            width: 120px; height: 120px;
+            border: 3px solid rgba(255,255,255,0.08);
+            background: transparent;
+            top: 65%; right: 20%;
+            animation: heroFloat5 13s infinite;
+        }
+
+        .hf6 {
+            width: 150px; height: 45px;
+            background: var(--pink);
+            opacity: 0.06;
+            border-radius: 100px;
+            top: 30%; left: 60%;
+            animation: heroFloat6 16s infinite;
+        }
+
+        @keyframes heroFloat1 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            33% { transform: translate3d(-40px, 30px, 60px) scale(1.06); }
+            66% { transform: translate3d(20px, -20px, -30px) scale(0.97); }
+        }
+        @keyframes heroFloat2 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(30px, -35px, 50px) scale(1.1); }
+        }
+        @keyframes heroFloat3 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-20px, -25px, 40px) scale(0.9); }
+        }
+        @keyframes heroFloat4 {
+            0%, 100% { transform: rotate(45deg) translate3d(0, 0, 0); }
+            50% { transform: rotate(45deg) translate3d(15px, -20px, 30px) scale(1.1); }
+        }
+        @keyframes heroFloat5 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-25px, 15px, 20px) scale(1.08); }
+        }
+        @keyframes heroFloat6 {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            50% { transform: translate3d(20px, -30px, 40px) rotate(5deg); }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            animation: fadeSlideUp 0.8s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            animation: fadeSlideUp 0.8s 0.1s ease both;
+        }
+
+        .hero h1 .pink { color: var(--pink); }
+        .hero h1 .gold { color: var(--gold); }
+
+        .hero-body {
+            margin-top: 24px;
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.75;
+            color: rgba(255,255,255,0.6);
+            max-width: 540px;
+            animation: fadeSlideUp 0.8s 0.2s ease both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            animation: fadeSlideUp 0.8s 0.3s ease both;
+        }
+
+        .hero-stat .hs-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .hero-stat .hs-label {
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-top: 6px;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====== CONTENT ====== */
+        .content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ====== SECTIONS ====== */
+        section {
+            padding: 10vh 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--pink);
+            background: var(--pink-soft);
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .section-title .pink { color: var(--pink); }
+        .section-title .teal { color: var(--teal-light); }
+        .section-title .gold { color: var(--gold); }
+
+        .section-body {
+            font-size: 0.95rem;
+            font-weight: 400;
+            line-height: 1.8;
+            color: var(--text-60);
+            max-width: 580px;
+        }
+
+        .section-body strong {
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        /* ====== MATCH CARDS ====== */
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 32px 0;
+        }
+
+        .match-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 28px 24px;
+            border: 1px solid var(--text-10);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .match-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,81,77,0.08);
+        }
+
+        .match-card .mc-tag {
+            display: inline-block;
+            font-size: 0.5rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--teal);
+            background: var(--teal-soft);
+            padding: 4px 10px;
+            border-radius: 100px;
+            margin-bottom: 10px;
+        }
+
+        .match-card .mc-tag.need {
+            color: var(--pink);
+            background: var(--pink-soft);
+        }
+
+        .match-card h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .match-card p {
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: var(--text-60);
+        }
+
+        /* ====== DHL CASE STUDY (Full Inline) ====== */
+        .case-section {
+            background: var(--teal);
+            border-radius: 20px;
+            padding: 64px;
+            margin: 40px 0;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-shapes {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            perspective: 600px;
+            transform-style: preserve-3d;
+        }
+
+        .case-shapes .cs {
+            position: absolute;
+            opacity: 0.1;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .case-shapes .cs:nth-child(1) {
+            width: 300px; height: 300px;
+            background: var(--pink);
+            border-radius: 50%;
+            top: -20%; right: -5%;
+            animation: heroFloat1 10s infinite;
+        }
+
+        .case-shapes .cs:nth-child(2) {
+            width: 200px; height: 200px;
+            background: var(--gold);
+            border-radius: 50%;
+            bottom: -15%; left: 10%;
+            animation: heroFloat2 12s infinite;
+        }
+
+        .case-shapes .cs:nth-child(3) {
+            width: 60px; height: 60px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 6px;
+            top: 30%; right: 20%;
+            transform: rotate(45deg);
+            animation: heroFloat4 8s infinite;
+        }
+
+        .case-shapes .cs:nth-child(4) {
+            width: 100px; height: 100px;
+            border: 3px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            background: transparent;
+            bottom: 20%; right: 35%;
+            animation: heroFloat5 14s infinite;
+        }
+
+        .case-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .case-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .case-title {
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .case-body {
+            font-size: 0.92rem;
+            font-weight: 400;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.6);
+            max-width: 600px;
+        }
+
+        .case-body strong {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .case-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .case-detail {
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 24px 20px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .case-detail h4 {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .case-detail p {
+            font-size: 0.82rem;
+            line-height: 1.65;
+            color: rgba(255,255,255,0.55);
+        }
+
+        .case-detail p strong {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .case-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 36px;
+        }
+
+        .case-stat .cs-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .case-stat .cs-label {
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-top: 4px;
+        }
+
+        /* ====== DIVIDER BAND ====== */
+        .divider-band {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            padding: 28px 0;
+            background: var(--white);
+            border-top: 1px solid var(--text-10);
+            border-bottom: 1px solid var(--text-10);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-track span {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-30);
+            white-space: nowrap;
+            padding: 0 24px;
+        }
+
+        .marquee-track span.dot {
+            color: var(--pink);
+            padding: 0;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ====== EXPERIENCE ====== */
+        .exp-row {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 24px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--text-10);
+        }
+
+        .exp-row:last-child { border-bottom: none; }
+
+        .exp-company {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--teal);
+        }
+
+        .exp-desc {
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: var(--text-60);
+        }
+
+        /* ====== TOOLS ====== */
+        .tools-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .tool-chip {
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 100px;
+            border: 1px solid var(--text-10);
+            color: var(--text-60);
+            transition: all 0.3s;
+        }
+
+        .tool-chip:hover {
+            background: var(--teal);
+            color: var(--white);
+            border-color: var(--teal);
+            transform: translateY(-2px);
+        }
+
+        .tool-chip.hl {
+            background: var(--teal);
+            color: var(--white);
+            border-color: var(--teal);
+        }
+
+        .tool-chip.hl:hover {
+            background: var(--charcoal);
+            border-color: var(--charcoal);
+        }
+
+        /* ====== PRINT KNOWLEDGE ====== */
+        .print-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 28px 0;
+        }
+
+        .print-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px 18px;
+            text-align: center;
+            border: 1px solid var(--text-10);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .print-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,81,77,0.06);
+            border-color: var(--teal-light);
+        }
+
+        .print-card .pc-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--teal-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: var(--teal);
+        }
+
+        .print-card .pc-name {
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .print-card .pc-desc {
+            font-size: 0.65rem;
+            color: var(--text-60);
+            line-height: 1.4;
+        }
+
+        /* ====== COLOR BAR ====== */
+        .color-bar {
+            display: flex;
+            gap: 4px;
+            margin: 24px 0;
+            height: 48px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .color-bar-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--white);
+            transition: flex 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 6px;
+        }
+
+        .color-bar-item:hover { flex: 2; }
+        .color-bar-item.cmyk { background: #00aeef; }
+        .color-bar-item.rgb { background: var(--pink); }
+        .color-bar-item.pantone { background: var(--teal); }
+
+        /* ====== CTA ====== */
+        .cta {
+            padding: 10vh 0;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta .section-title { margin-bottom: 8px; }
+
+        .cta .sub {
+            font-size: 0.7rem;
+            color: var(--text-60);
+            letter-spacing: 0.06em;
+            margin-bottom: 32px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cta-buttons a {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 100px;
+            border: 1.5px solid var(--teal);
+            color: var(--teal);
+            transition: all 0.3s;
+        }
+
+        .cta-buttons a:hover {
+            background: var(--teal);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .cta-buttons a.filled {
+            background: var(--teal);
+            color: var(--white);
+        }
+
+        .cta-buttons a.filled:hover {
+            background: var(--charcoal);
+            border-color: var(--charcoal);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            padding: 24px 0;
+            text-align: center;
+            font-size: 0.55rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-30);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            nav { padding: 14px 20px; }
+            .hero { padding: 100px 24px 60px; }
+            .content { padding: 0 24px; }
+            .match-grid { grid-template-columns: 1fr; }
+            .print-grid { grid-template-columns: 1fr 1fr; }
+            .exp-row { grid-template-columns: 1fr; gap: 4px; }
+            .hero-stats, .case-stats { flex-direction: column; gap: 20px; }
+            .case-section { padding: 40px 24px; border-radius: 12px; }
+            .case-detail-grid { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .cta-buttons a { width: 100%; max-width: 240px; text-align: center; }
+            .float-world { display: none; }
+        }
+
+        /* ====== REVEAL ====== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+    </style>
+</head>
+<body>
+
+<!-- ====== 3D FLOATING WORLD ====== -->
+<div class="float-world">
+    <div class="float-obj circle fo1" data-speed="0.08" data-rotate="true"></div>
+    <div class="float-obj diamond fo2" data-speed="-0.05" data-rotate="true"></div>
+    <div class="float-obj ring fo3" data-speed="0.12"></div>
+    <div class="float-obj pill fo4" data-speed="-0.03"></div>
+    <div class="float-obj circle fo5" data-speed="0.07" data-rotate="true"></div>
+    <div class="float-obj diamond fo6" data-speed="-0.1"></div>
+    <div class="float-obj ring fo7" data-speed="0.06"></div>
+    <div class="float-obj circle fo8" data-speed="-0.04" data-rotate="true"></div>
+    <div class="float-obj diamond fo9" data-speed="0.09"></div>
+    <div class="float-obj circle fo10" data-speed="-0.06" data-rotate="true"></div>
+    <div class="float-obj pill fo11" data-speed="0.11"></div>
+    <div class="float-obj pill fo12" data-speed="-0.07"></div>
+    <div class="float-obj ring fo13" data-speed="0.05"></div>
+    <div class="float-obj circle fo14" data-speed="-0.09"></div>
+</div>
+
+<nav>
+    <div class="logo">jan<span>.</span></div>
+    <div class="nav-links">
+        <a href="#match">Match</a>
+        <a href="#dhl">Case Study</a>
+        <a href="#production">Production</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-float hf1"></div>
+        <div class="hero-float hf2"></div>
+        <div class="hero-float hf3"></div>
+        <div class="hero-float hf4"></div>
+        <div class="hero-float hf5"></div>
+        <div class="hero-float hf6"></div>
+    </div>
+    <div class="hero-inner">
+        <div class="hero-tag">Application / Design & Production Manager</div>
+        <h1>Design. <span class="pink">Produce.</span> <span class="gold">Ship.</span></h1>
+        <p class="hero-body">10+ years in design and print production. From operating offset machines to leading campaigns across 40 countries. I've designed for print, managed vendor relationships, coordinated production, and delivered quality at scale. Education in graphic design and print media.</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hs-num">10+</div>
+                <div class="hs-label">Years in design & print</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hs-num">40</div>
+                <div class="hs-label">Countries at GLS</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hs-num">20+</div>
+                <div class="hs-label">Cities in DHL campaign</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== MARQUEE DIVIDER ====== -->
+<div class="divider-band">
+    <div class="marquee-track">
+        <span>Design</span><span class="dot">&bull;</span>
+        <span>Print Production</span><span class="dot">&bull;</span>
+        <span>Offset</span><span class="dot">&bull;</span>
+        <span>Digital Print</span><span class="dot">&bull;</span>
+        <span>Vendor Management</span><span class="dot">&bull;</span>
+        <span>Brand Systems</span><span class="dot">&bull;</span>
+        <span>Packaging</span><span class="dot">&bull;</span>
+        <span>Color Management</span><span class="dot">&bull;</span>
+        <span>Art Direction</span><span class="dot">&bull;</span>
+        <span>Motion Graphics</span><span class="dot">&bull;</span>
+        <span>Campaign Design</span><span class="dot">&bull;</span>
+        <span>Design</span><span class="dot">&bull;</span>
+        <span>Print Production</span><span class="dot">&bull;</span>
+        <span>Offset</span><span class="dot">&bull;</span>
+        <span>Digital Print</span><span class="dot">&bull;</span>
+        <span>Vendor Management</span><span class="dot">&bull;</span>
+        <span>Brand Systems</span><span class="dot">&bull;</span>
+        <span>Packaging</span><span class="dot">&bull;</span>
+        <span>Color Management</span><span class="dot">&bull;</span>
+        <span>Art Direction</span><span class="dot">&bull;</span>
+        <span>Motion Graphics</span><span class="dot">&bull;</span>
+        <span>Campaign Design</span><span class="dot">&bull;</span>
+    </div>
+</div>
+
+<!-- ====== MATCH ====== -->
+<section id="match">
+    <div class="content">
+        <div class="section-label reveal">Your Requirements / My Background</div>
+        <h2 class="section-title reveal">Direct <span class="pink">Match</span></h2>
+
+        <div class="match-grid">
+            <div class="match-card reveal">
+                <div class="mc-tag need">You need</div>
+                <h3>Adobe Photoshop & Illustrator expertise</h3>
+                <p>Process customer designs for production. Independent design implementation.</p>
+            </div>
+            <div class="match-card reveal">
+                <div class="mc-tag">I bring</div>
+                <h3>10+ years daily Adobe CC use</h3>
+                <p>Photoshop, Illustrator, InDesign since my education in graphic design and print media. Production-ready files are my daily output.</p>
+            </div>
+
+            <div class="match-card reveal">
+                <div class="mc-tag need">You need</div>
+                <h3>Merch production & textile finishing</h3>
+                <p>Screen printing, digital printing, embroidery, transfer, engraving, embossing.</p>
+            </div>
+            <div class="match-card reveal">
+                <div class="mc-tag">I bring</div>
+                <h3>Hands-on print production experience</h3>
+                <p>Started at a print shop. Operated offset machines, digital printers. Managed foil stamping, specialty finishes at GLS. Package design at Rituals and UPM.</p>
+            </div>
+
+            <div class="match-card reveal">
+                <div class="mc-tag need">You need</div>
+                <h3>Color systems: CMYK, RGB, Pantone</h3>
+                <p>Realistic expectation control for textiles (yarn colors vs. Pantone).</p>
+            </div>
+            <div class="match-card reveal">
+                <div class="mc-tag">I bring</div>
+                <h3>Deep color knowledge from print floor</h3>
+                <p>Color mixing on offset machines. ICC profiles, PDF/X, bleed, crop marks. I understand the gap between screen and physical output.</p>
+            </div>
+
+            <div class="match-card reveal">
+                <div class="mc-tag need">You need</div>
+                <h3>Supplier coordination & sourcing</h3>
+                <p>Evaluate suppliers. Coordinate production and finishing options.</p>
+            </div>
+            <div class="match-card reveal">
+                <div class="mc-tag">I bring</div>
+                <h3>End-to-end vendor management</h3>
+                <p>At GLS, I contact print houses for estimates and timelines, manage color iterations, and oversee delivery to offices across 40 markets.</p>
+            </div>
+
+            <div class="match-card reveal">
+                <div class="mc-tag need">You need</div>
+                <h3>Customer communication on design & production</h3>
+                <p>Professional, solution-oriented. Training colleagues on design topics.</p>
+            </div>
+            <div class="match-card reveal">
+                <div class="mc-tag">I bring</div>
+                <h3>Client-facing creative experience</h3>
+                <p>Years in agencies working directly with clients on design and production. Led teams at HelloFresh and on the DHL account. I train, brief, and present.</p>
+            </div>
+
+            <div class="match-card reveal">
+                <div class="mc-tag need">You need</div>
+                <h3>Very good German and English</h3>
+                <p>Language requirement for the Berlin office.</p>
+            </div>
+            <div class="match-card reveal">
+                <div class="mc-tag">I bring</div>
+                <h3>Fluent English, native Finnish</h3>
+                <p>Fluent English (written and spoken). Native Finnish. Currently based between Helsinki and Amsterdam, open to relocating to Berlin.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== DHL CASE STUDY (Full) ====== -->
+<div class="content" id="dhl">
+    <div class="case-section reveal">
+        <div class="case-shapes">
+            <div class="cs"></div>
+            <div class="cs"></div>
+            <div class="cs"></div>
+            <div class="cs"></div>
+        </div>
+        <div class="case-inner">
+            <div class="case-label">Featured / Agency Work / Design to Production</div>
+            <h2 class="case-title">DHL Supply Chain Recruitment Campaign</h2>
+            <p class="case-body">
+                <strong>Lead Designer at Bright8 agency.</strong> DHL needed to recruit team leaders and shift leaders across 20+ cities in the Netherlands and Belgium. I was the lead designer for the entire campaign, owning the process from data to final deliverables.
+            </p>
+
+            <div class="case-detail-grid">
+                <div class="case-detail reveal">
+                    <h4>Data-Driven Personas</h4>
+                    <p>From the data DHL provided, we created <strong>targeted personas</strong>. I brought those personas to life with different people in the visuals depending on which city and area was being targeted. Each location got its <strong>own localized creative</strong>.</p>
+                </div>
+                <div class="case-detail reveal reveal-d1">
+                    <h4>Localized Visuals</h4>
+                    <p>Over <strong>20 cities</strong> across the Netherlands and Belgium, each with tailored imagery and messaging. Not just translations, but genuinely different visuals and approaches per region and target group.</p>
+                </div>
+                <div class="case-detail reveal reveal-d2">
+                    <h4>Full Production</h4>
+                    <p>I produced <strong>all animations and stills</strong> for every social media channel. These were uploaded as paid ads across LinkedIn, Instagram, TikTok, and Indeed. End-to-end from design to deliverable.</p>
+                </div>
+                <div class="case-detail reveal reveal-d3">
+                    <h4>Results</h4>
+                    <p>The campaign performed so well that <strong>DHL ordered more work after it</strong>. Demonstrated the full loop: data to design, design to production, production to results.</p>
+                </div>
+            </div>
+
+            <div class="case-stats">
+                <div class="case-stat">
+                    <div class="cs-num">20%</div>
+                    <div class="cs-label">Of leads in month one</div>
+                </div>
+                <div class="case-stat">
+                    <div class="cs-num">20+</div>
+                    <div class="cs-label">Cities targeted</div>
+                </div>
+                <div class="case-stat">
+                    <div class="cs-num">5</div>
+                    <div class="cs-label">Channels activated</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====== PRODUCTION KNOWLEDGE ====== -->
+<section id="production">
+    <div class="content">
+        <div class="section-label reveal">Print & Production Knowledge</div>
+        <h2 class="section-title reveal">Hands on <span class="teal">every method</span></h2>
+
+        <div class="print-grid">
+            <div class="print-card reveal">
+                <div class="pc-icon">
+                    <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="10" width="14" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div class="pc-name">Offset</div>
+                <div class="pc-desc">Operated machines. Color mixing to QC.</div>
+            </div>
+            <div class="print-card reveal reveal-d1">
+                <div class="pc-icon">
+                    <svg width="18" height="18" viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                </div>
+                <div class="pc-name">Digital Print</div>
+                <div class="pc-desc">Print, cut, post-production.</div>
+            </div>
+            <div class="print-card reveal">
+                <div class="pc-icon">
+                    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 4l10 0M4 8l10 0M4 12l10 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="pc-name">Screen Print</div>
+                <div class="pc-desc">Understanding of process and limitations.</div>
+            </div>
+            <div class="print-card reveal reveal-d1">
+                <div class="pc-icon">
+                    <svg width="18" height="18" viewBox="0 0 18 18"><rect x="4" y="3" width="10" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="7" y="7" width="4" height="4" fill="currentColor" opacity="0.2"/></svg>
+                </div>
+                <div class="pc-name">Foil & Emboss</div>
+                <div class="pc-desc">Silver/gold foil stamping at GLS.</div>
+            </div>
+        </div>
+
+        <div class="section-label reveal" style="margin-top: 32px;">Color Systems</div>
+        <div class="color-bar reveal">
+            <div class="color-bar-item cmyk">CMYK</div>
+            <div class="color-bar-item rgb">RGB</div>
+            <div class="color-bar-item pantone">Pantone</div>
+        </div>
+        <p class="section-body reveal" style="font-size:0.85rem;">Full working knowledge of color spaces, ICC profiles, bleed, crop marks, file preparation. I understand the difference between what you see on screen and what comes out of a machine, including textiles.</p>
+    </div>
+</section>
+
+<!-- ====== EXPERIENCE ====== -->
+<section id="experience">
+    <div class="content">
+        <div class="section-label reveal">Experience</div>
+        <h2 class="section-title reveal">Career</h2>
+
+        <div class="exp-list">
+            <div class="exp-row reveal">
+                <div class="exp-company">GLS Group</div>
+                <div class="exp-desc">Designer. Group-level creative across 40 countries. Campaign design, print production, vendor management, presentations, expo, UI/UX. Foil stamping and specialty print projects.</div>
+            </div>
+            <div class="exp-row reveal">
+                <div class="exp-company">DHL (Agency)</div>
+                <div class="exp-desc">Lead Designer at Bright8. Recruitment campaign across 20+ cities. Data-driven persona design, localized visuals, animations and stills for all social channels. Client reordered.</div>
+            </div>
+            <div class="exp-row reveal">
+                <div class="exp-company">Rituals Cosmetics</div>
+                <div class="exp-desc">Lead Graphic Designer. Campaign design, POS materials, package design. Brand book owner. Hammam campaign (highest sales in the product's history).</div>
+            </div>
+            <div class="exp-row reveal">
+                <div class="exp-company">HelloFresh</div>
+                <div class="exp-desc">Team Lead, Graphic Design. Led team of 3. Recipe cards, brand collabs, multi-brand design.</div>
+            </div>
+            <div class="exp-row reveal">
+                <div class="exp-company">IKEA</div>
+                <div class="exp-desc">Art Direction, Photography. Campaign design and production for sustainability project.</div>
+            </div>
+            <div class="exp-row reveal">
+                <div class="exp-company">UPM</div>
+                <div class="exp-desc">Package design and print materials for Finnish forest industry company.</div>
+            </div>
+            <div class="exp-row reveal">
+                <div class="exp-company">Agencies & Print</div>
+                <div class="exp-desc">Lönnberg, Cocomms, Pixmill, Planex, Valve, Multiprint. Print production, editorial, packaging. Hands-on offset and digital print.</div>
+            </div>
+        </div>
+
+        <div class="section-label reveal" style="margin-top: 44px;">Toolkit</div>
+        <div class="tools-wrap reveal">
+            <span class="tool-chip hl">Photoshop</span>
+            <span class="tool-chip hl">Illustrator</span>
+            <span class="tool-chip">InDesign</span>
+            <span class="tool-chip">Figma</span>
+            <span class="tool-chip">After Effects</span>
+            <span class="tool-chip">Premiere Pro</span>
+            <span class="tool-chip">Midjourney</span>
+            <span class="tool-chip">Sora</span>
+            <span class="tool-chip">Veo3</span>
+            <span class="tool-chip">Runway</span>
+        </div>
+
+        <div class="section-label reveal" style="margin-top: 36px;">Education</div>
+        <div class="exp-row reveal" style="border-bottom: none;">
+            <div class="exp-company">Heltech, Käpylä</div>
+            <div class="exp-desc">Helsinki, Finland. Graphic Design and Print Media.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="cta" id="contact">
+    <div class="content">
+        <h2 class="section-title reveal">Let's <span class="pink">build</span> something.</h2>
+        <div class="sub reveal">Design & Production Manager / mula., Berlin</div>
+        <div class="cta-buttons reveal">
+            <a href="mailto:jan.lonnqvist@windowslive.com" class="filled">Email Me</a>
+            <a href="tel:+31619584748">+31 619 584 748</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="content">
+        Jan Lönnqvist / Helsinki &middot; Amsterdam / 2026
+    </div>
+</footer>
+
+<script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3D Parallax floating objects
+    const floatObjs = document.querySelectorAll('.float-obj');
+    let scrollY = 0;
+    let currentScrollY = 0;
+    let rafId;
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function updateFloats() {
+        currentScrollY = lerp(currentScrollY, scrollY, 0.08);
+
+        floatObjs.forEach(obj => {
+            const speed = parseFloat(obj.dataset.speed);
+            const shouldRotate = obj.dataset.rotate === 'true';
+            const y = currentScrollY * speed * 100;
+            const rotX = currentScrollY * speed * 8;
+            const rotZ = shouldRotate ? currentScrollY * speed * 15 : 0;
+            const scale = 1 + Math.sin(currentScrollY * speed * 0.5) * 0.08;
+
+            obj.style.transform = `translate3d(0, ${y}px, 0) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+        });
+
+        rafId = requestAnimationFrame(updateFloats);
+    }
+
+    window.addEventListener('scroll', () => {
+        scrollY = window.scrollY / window.innerHeight;
+    });
+
+    updateFloats();
+</script>
+
+</body>
+</html>
